@@ -1,0 +1,15 @@
+{
+  "name": "@piskel/test",
+  "private": true,
+  "devDependencies": {
+    "@biomejs/biome": "2.4.10",
+    "@playwright/test": "1.61.1",
+    "@types/adm-zip": "0.5.8",
+    "@vitest/browser-playwright": "5.1.0",
+    "adm-zip": "0.5.17",
+    "gifuct-js": "2.1.2",
+    "png-ts": "0.0.3",
+    "vitest": "5.1.0",
+    "@modelcontextprotocol/client": "2.5.0"
+  }
+}

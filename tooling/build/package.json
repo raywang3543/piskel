@@ -1,0 +1,16 @@
+{
+  "name": "@piskel/build",
+  "private": true,
+  "devDependencies": {
+    "@jridgewell/remapping": "2.3.5",
+    "dateformat": "4.5.1",
+    "fs-extra": "10.0.0",
+    "magic-string": "0.30.21",
+    "rmdir": "1.2.0",
+    "spritesheet-templates": "10.5.2",
+    "spritesmith": "3.5.1",
+    "terser": "5.46.1",
+    "typescript": "5.9.3",
+    "vite": "8.0.7"
+  }
+}

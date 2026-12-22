@@ -1,0 +1,71 @@
+{
+  "name": "piskel",
+  "version": "0.15.2-SNAPSHOT",
+  "description": "Pixel art editor",
+  "author": "Julian Descottes <julian.descottes@gmail.com>",
+  "contributors": [
+    "Vincent Renaudin"
+  ],
+  "homepage": "http://github.com/piskelapp/piskel",
+  "license": "Apache-2.0",
+  "files": [
+    "dest/prod",
+    "electron/main.cjs",
+    "misc/scripts/piskel-root"
+  ],
+  "bin": {
+    "piskel-root": "./misc/scripts/piskel-root"
+  },
+  "main": "electron/main.cjs",
+  "scripts": {
+    "setup:test": "node --test tooling/setup.test.mjs",
+    "setup:runtime": "node tooling/setup.mjs runtime",
+    "setup:build": "node tooling/setup.mjs build",
+    "setup:dev": "node tooling/setup.mjs dev",
+    "build": "node tooling/setup.mjs compile",
+    "build:editor": "node scripts/sprite.js && vite build && node scripts/partials.js",
+    "build:sprites": "node tooling/setup.mjs build && node scripts/sprite.js",
+    "start": "node launch.mjs web",
+    "start:test": "pnpm run build && node scripts/serve.js --test",
+    "lint": "node tooling/setup.mjs dev && biome check src/ tests/unit-tests/ && tsc --noEmit && node scripts/check-forbidden-patterns.js",
+    "lint:fix": "node tooling/setup.mjs dev && biome check --write src/ tests/unit-tests/",
+    "spec-check": "node scripts/spec-check.js",
+    "e2e": "node tooling/setup.mjs dev && playwright test --project=integration",
+    "e2e:interactive": "node tooling/setup.mjs dev && playwright test --ui",
+    "visual": "node tooling/setup.mjs dev && playwright test --project=visual --workers=2",
+    "visual:local": "node tooling/setup.mjs dev && VISUAL_LOCAL=1 playwright test --project=visual",
+    "visual:storyboard": "node scripts/visual-storyboard.js",
+    "unit-tests": "node tooling/setup.mjs dev && vitest run",
+    "unit-tests:watch": "node tooling/setup.mjs dev && vitest",
+    "test": "pnpm run unit-tests && pnpm run e2e",
+    "test-ci": "bash ./run-test-ci.sh",
+    "release": "node tooling/setup.mjs build && pnpm run build && node ./bin/copy-to-piskel-website",
+    "release-piskel-web": "node tooling/setup.mjs build && pnpm run build && node ./bin/copy-to-piskel-web",
+    "preversion": "pnpm run lint && pnpm test && pnpm run build",
+    "dev": "node tooling/setup.mjs build && pnpm run build && node scripts/serve.js",
+    "client": "node launch.mjs client",
+    "client:test": "node tooling/setup.mjs dev && node --test electron/test.mjs",
+    "mcp": "node mcp/server.mjs",
+    "mcp:test": "node tooling/setup.mjs dev && node --test mcp/test.mjs"
+  },
+  "productName": "Piskel",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@10.30.1",
+  "pnpm": {
+    "patchedDependencies": {
+      "electron@45.6.1": "patches/electron.patch"
+    }
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.5.0",
+    "zod": "4.6.7",
+    "sharp": "0.35.6",
+    "fflate": "0.8.4",
+    "electron": "45.6.1",
+    "playwright-core": "1.66.0",
+    "playwright": "1.61.1"
+  }
+}

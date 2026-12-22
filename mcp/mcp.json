@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "piskel": {
+      "command": "node",
+      "args": ["/path/to/SakuraGame/ThirdParty/piskel/mcp/server.mjs"]
+    }
+  }
+}

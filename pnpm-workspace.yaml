@@ -1,0 +1,26 @@
+# Default install covers Web, Electron and MCP. pnpm filters add tooling on demand.
+recursiveInstall: false
+packages:
+  - tooling/*
+
+# Source files, tests and CLI scripts resolve their tools from the project root.
+publicHoistPattern:
+  - '@biomejs/biome'
+  - '@jridgewell/remapping'
+  - '@modelcontextprotocol/client'
+  - '@playwright/test'
+  - '@types/adm-zip'
+  - '@vitest/browser-playwright'
+  - 'adm-zip'
+  - 'dateformat'
+  - 'fs-extra'
+  - 'gifuct-js'
+  - 'magic-string'
+  - 'png-ts'
+  - 'rmdir'
+  - 'spritesheet-templates'
+  - 'spritesmith'
+  - 'terser'
+  - 'typescript'
+  - 'vite'
+  - 'vitest'
