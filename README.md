@@ -18,7 +18,7 @@ Electron loads the built site from `piskel://app/` with an isolated, sandboxed r
 
 ## Dependency profiles
 
-Run commands from `ThirdParty/piskel/`. The root workspace installs the runtime for Web, Electron and MCP. The build and test workspaces use the same lockfile. Launchers reuse `dest/prod/` while current. If the build is missing or the source changes, they install the build tools, rebuild and release those temporary dependencies. A first launch from source needs access to the registry or a populated pnpm store.
+Run commands from `ThirdParty/piskel/`. The root workspace installs the runtime for Web, Electron and MCP. The build and test workspaces use the same lockfile. Launchers reuse `dest/prod/` while current. If the build is missing or the source changes, they install the build tools, rebuild and release those temporary dependencies. A failed build also releases temporary tools. MCP requests reuse the same editor without installing dependencies. A first launch from source needs access to the registry or a populated pnpm store.
 
 | Command | Result |
 | --- | --- |
